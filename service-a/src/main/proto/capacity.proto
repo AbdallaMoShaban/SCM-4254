@@ -1,0 +1,70 @@
+syntax = "proto3";
+
+package capacity;
+
+option java_multiple_files = true;
+option java_package = "com.scm.grpc.capacity";
+option java_outer_classname = "CapacityProto";
+
+service CapacityService {
+  // قراءة السعة الحالية لكورس معين (تُستخدم في REST و SOAP)
+  rpc GetAvailability (AvailabilityRequest) returns (AvailabilityResponse);
+
+  // حجز مقاعد عند إنشاء Enrolment جديد (POST)
+  rpc ReserveSeats (ReserveRequest) returns (CapacityMutationResponse);
+
+  // تعديل عدد المقاعد المحجوزة عند تحديث Enrolment قائم (PUT)
+  rpc AdjustSeats (AdjustRequest) returns (CapacityMutationResponse);
+
+  // تحرير المقاعد عند إلغاء Enrolment (DELETE) مع منع التكرار
+  rpc ReleaseSeats (ReleaseRequest) returns (CapacityMutationResponse);
+
+  // إعادة السعات لقيمها الأولية من assignment-config.json
+  rpc ResetCapacity (ResetRequest) returns (ResetResponse);
+}
+
+message AvailabilityRequest {
+  string resource_id = 1;
+}
+
+message AvailabilityResponse {
+  bool exists = 1;
+  string resource_id = 2;
+  int32 initial_capacity = 3;
+  int32 remaining_capacity = 4;
+  string message = 5;
+}
+
+message ReserveRequest {
+  string enrolment_id = 1;
+  string resource_id = 2;
+  int32 seats = 3;
+}
+
+message AdjustRequest {
+  string enrolment_id = 1;
+  string resource_id = 2;
+  int32 old_seats = 3;
+  int32 new_seats = 4;
+}
+
+message ReleaseRequest {
+  string enrolment_id = 1;
+  string resource_id = 2;
+  int32 seats = 3;
+}
+
+message CapacityMutationResponse {
+  bool success = 1;
+  string resource_id = 2;
+  int32 remaining_capacity = 3;
+  string error_code = 4; // مثل: NOT_FOUND, INSUFFICIENT_CAPACITY, DUPLICATE_RELEASE, INVALID_INPUT
+  string message = 5;
+}
+
+message ResetRequest {}
+
+message ResetResponse {
+  bool success = 1;
+  string message = 2;
+}

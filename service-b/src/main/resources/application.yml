@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: service-b
+
+grpc:
+  server:
+    port: 9090
+
+assignment:
+  config-path: ${ASSIGNMENT_CONFIG_PATH:assignment-config.json}

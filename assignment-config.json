@@ -1,0 +1,30 @@
+{
+  "assignmentNumber": 4254,
+  "namespace": "scm-4254",
+  "project": "Training",
+  "services": {
+    "serviceA": "Enrolment",
+    "serviceB": "Seat capacity"
+  },
+  "businessRules": {
+    "maxSeatsPerEnrolment": 5,
+    "maxActiveEnrolmentsPerTeamPerCourse": 1
+  },
+  "resources": [
+    {
+      "resourceId": "4254-R1",
+      "name": "Course 1",
+      "initialCapacity": 4274
+    },
+    {
+      "resourceId": "4254-R2",
+      "name": "Course 2",
+      "initialCapacity": 4279
+    },
+    {
+      "resourceId": "4254-R3",
+      "name": "Course 3",
+      "initialCapacity": 4284
+    }
+  ]
+}

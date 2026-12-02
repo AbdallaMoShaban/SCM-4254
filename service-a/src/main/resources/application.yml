@@ -1,0 +1,18 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: service-a
+
+grpc:
+  client:
+    service-b:
+      address: ${SERVICE_B_GRPC_ADDR:static://localhost:9090}
+      negotiationType: plaintext
+
+jwt:
+  secret: ${JWT_SECRET:MySuperSecretKeyForSCM4254Assignment2026!}
+  issuer: ${JWT_ISSUER:scm-4254-auth}
+  audience: ${JWT_AUDIENCE:scm-4254-api}
+  expiration: 3600000

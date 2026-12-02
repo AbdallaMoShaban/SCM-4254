@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://scm.com/soap/availability"
+           targetNamespace="http://scm.com/soap/availability"
+           elementFormDefault="qualified">
+
+    <xs:element name="GetAvailabilitySoapRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="resourceId" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="GetAvailabilitySoapResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="resourceId" type="xs:string"/>
+                <xs:element name="initialCapacity" type="xs:int"/>
+                <xs:element name="remainingCapacity" type="xs:int"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>
