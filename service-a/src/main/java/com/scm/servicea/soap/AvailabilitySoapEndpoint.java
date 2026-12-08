@@ -2,8 +2,6 @@ package com.scm.servicea.soap;
 
 import com.scm.grpc.capacity.AvailabilityResponse;
 import com.scm.servicea.grpc.CapacityGrpcClient;
-import com.scm.soap.availability.GetAvailabilitySoapRequest;
-import com.scm.soap.availability.GetAvailabilitySoapResponse;
 import org.springframework.ws.server.endpoint.annotation.Endpoint;
 import org.springframework.ws.server.endpoint.annotation.PayloadRoot;
 import org.springframework.ws.server.endpoint.annotation.RequestPayload;
