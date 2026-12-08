@@ -12,7 +12,7 @@ grpc:
       negotiationType: plaintext
 
 jwt:
-  secret: ${JWT_SECRET:MySuperSecretKeyForSCM4254Assignment2026!}
+  secret: ${JWT_SECRET}
   issuer: ${JWT_ISSUER:scm-4254-auth}
   audience: ${JWT_AUDIENCE:scm-4254-api}
   expiration: 3600000

@@ -9,8 +9,9 @@ import java.util.Date;
 public class TokenGeneratorMain {
     public static void main(String[] args) {
         String secret = System.getenv("JWT_SECRET");
-        if (secret == null || secret.length() < 32) {
-            secret = "MySuperSecretKeyForSCM4254Assignment2026!";
+        if (secret == null || secret.isBlank()) {
+            System.err.println("ERROR: Set JWT_SECRET environment variable first!");
+            System.exit(1);
         }
         var key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
         long now = System.currentTimeMillis();

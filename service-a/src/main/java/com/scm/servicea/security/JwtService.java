@@ -12,7 +12,7 @@ import java.nio.charset.StandardCharsets;
 @Service
 public class JwtService {
 
-    @Value("${jwt.secret:MySuperSecretKeyForSCM4254Assignment2026!}")
+    @Value("${JWT_SECRET}")
     private String secret;
 
     @Value("${jwt.issuer:scm-4254-auth}")
