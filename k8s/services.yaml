@@ -16,7 +16,7 @@ spec:
       containers:
         - name: service-b
           image: scm-4254-service-b:v1
-          imagePullPolicy: Never
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 9090
 ---
@@ -51,7 +51,7 @@ spec:
       containers:
         - name: service-a
           image: scm-4254-service-a:v1
-          imagePullPolicy: Never
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
           env:
