@@ -1,0 +1,65 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261216154917
+Username: ABDALLA\Abdalla Mohammed
+RunAs User: ABDALLA\Abdalla Mohammed
+Configuration Name: 
+Machine: ABDALLA (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\run-tests.ps1
+Process ID: 20364
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is logs/test-results.log
+=== 1. Resetting Initial Seed Data ===
+[PASS] Reset succeeded
+=== 2. JWT Authentication & Role Authorization ===
+PS>TerminatingError(Invoke-RestMethod): "The remote server returned an error: (403) Forbidden."
+>> TerminatingError(Invoke-RestMethod): "The remote server returned an error: (403) Forbidden."
+[WARN] Missing JWT token returned 403 (expected 401)
+PS>TerminatingError(Invoke-RestMethod): "{"error":"Invalid or expired JWT"}"
+>> TerminatingError(Invoke-RestMethod): "{"error":"Invalid or expired JWT"}"
+[PASS] Invalid JWT token -> Rejected (401)
+=== 3. REST CRUD & Business Rule Boundaries ===
+[PASS] POST Enrolment created: ENR-CC8F7255 with 3 seats
+[PASS] GET Enrolment by ID: ENR-CC8F7255 -> seats=3
+PS>TerminatingError(Invoke-RestMethod): "The remote server returned an error: (400) Bad Request."
+>> TerminatingError(Invoke-RestMethod): "The remote server returned an error: (400) Bad Request."
+[PASS] Exceed max 5 seats (6 seats) -> Rejected (400)
+PS>TerminatingError(Invoke-RestMethod): "The remote server returned an error: (409) Conflict."
+>> TerminatingError(Invoke-RestMethod): "The remote server returned an error: (409) Conflict."
+[WARN] Duplicate active enrolment per team/course returned 409 (expected 400)
+PS>TerminatingError(Invoke-RestMethod): "The remote server returned an error: (403) Forbidden."
+>> TerminatingError(Invoke-RestMethod): "The remote server returned an error: (403) Forbidden."
+[PASS] Non-admin PUT forbidden -> Rejected (403)
+[PASS] ADMIN PUT updated seats to 4
+=== 4. SOAP 1.1 Response & Fault via Port-Forward ===
+[PASS] SOAP response: remainingCapacity=4270/4274
+PS>TerminatingError(Invoke-RestMethod): "SOAP-ENV:ServerInvalid resource ID: 9999-BAD"
+>> TerminatingError(Invoke-RestMethod): "SOAP-ENV:ServerInvalid resource ID: 9999-BAD"
+[PASS] SOAP Fault for invalid resourceId -> Rejected (500)
+=== 5. Admin DELETE & Duplicate Release Protection ===
+PS>TerminatingError(Invoke-RestMethod): "The remote server returned an error: (403) Forbidden."
+>> TerminatingError(Invoke-RestMethod): "The remote server returned an error: (403) Forbidden."
+[PASS] Non-admin DELETE forbidden -> Rejected (403)
+[PASS] ADMIN DELETE cancelled enrolment ENR-CC8F7255
+PS>TerminatingError(Invoke-RestMethod): "The remote server returned an error: (404) Not Found."
+>> TerminatingError(Invoke-RestMethod): "The remote server returned an error: (404) Not Found."
+[PASS] Duplicate DELETE prevented -> Rejected (404)
+=== 6. gRPC Failure Handling ===
+PS>TerminatingError(Invoke-RestMethod): "The remote server returned an error: (503) Server Unavailable."
+>> TerminatingError(Invoke-RestMethod): "The remote server returned an error: (503) Server Unavailable."
+[WARN] POST rejected when service-b (gRPC) is down returned 503 (expected 500)
+[PASS] service-b restored and healthy
+
+=== AUTOMATED TESTS FINISHED ===
+**********************
+Windows PowerShell transcript end
+End time: 20261216154930
+**********************

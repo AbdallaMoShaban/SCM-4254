@@ -2,4 +2,5 @@
 .idea/
 *.iml
 *.log
+!logs/test-results.log
 .DS_Store
